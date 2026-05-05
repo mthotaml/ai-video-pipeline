@@ -21,10 +21,10 @@ const STEPS = ['scripting', 'audio', 'media', 'rendering', 'completed'];
 
 const STEP_MESSAGES = {
   queued:     'Job queued — starting up…',
-  scripting:  '📝 Generating script with Gemini AI…',
-  audio:      '🎙️ Creating voiceover with ElevenLabs…',
-  media:      '📹 Searching Pexels for stock footage…',
-  rendering:  '🎬 Rendering your video with MoviePy…',
+  scripting:  '📝 Generating script with AI…',
+  audio:      '🎙️ Creating voiceover…',
+  media:      '📹 Fetching visuals…',
+  rendering:  '🎬 Rendering your video…',
   completed:  '✅ Video ready!',
   failed:     '❌ Pipeline failed.',
 };

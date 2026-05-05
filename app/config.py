@@ -37,6 +37,13 @@ class Config:
     # ── Gemini model ──────────────────────────────────────────────────────────
     GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
 
+    # ── Shotstack ─────────────────────────────────────────────────────────────
+    SHOTSTACK_API_KEY: str = os.getenv("SHOTSTACK_API_KEY", "")
+    SHOTSTACK_ENV: str = os.getenv("SHOTSTACK_ENV", "stage")
+
+    # ── Runway ────────────────────────────────────────────────────────────────
+    RUNWAYML_API_SECRET: str = os.getenv("RUNWAYML_API_SECRET", "")
+
     # ── Helpers ───────────────────────────────────────────────────────────────
     @classmethod
     def has_claude(cls) -> bool:
@@ -53,6 +60,14 @@ class Config:
     @classmethod
     def has_pexels(cls) -> bool:
         return bool(cls.PEXELS_API_KEY) and not cls.MOCK_MODE
+
+    @classmethod
+    def has_shotstack(cls) -> bool:
+        return bool(cls.SHOTSTACK_API_KEY) and not cls.MOCK_MODE
+
+    @classmethod
+    def has_runway(cls) -> bool:
+        return bool(cls.RUNWAYML_API_SECRET) and not cls.MOCK_MODE
 
 
 config = Config()

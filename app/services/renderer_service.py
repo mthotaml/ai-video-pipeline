@@ -284,13 +284,13 @@ def get_renderer() -> BaseRenderer:
     if renderer_type == "moviepy":
         return MoviePyRenderer()
 
-    # ── Future renderers (uncomment and implement as needed) ──────────────────
-    # elif renderer_type == "creatomate":
-    #     from .creatomate_renderer import CreatomateRenderer
-    #     return CreatomateRenderer()
-    # elif renderer_type == "shotstack":
-    #     from .shotstack_renderer import ShotstackRenderer
-    #     return ShotstackRenderer()
+    elif renderer_type == "shotstack":
+        from .shotstack_renderer import ShotstackRenderer
+        return ShotstackRenderer()
+
+    elif renderer_type == "runway":
+        from .runway_renderer import RunwayRenderer
+        return RunwayRenderer()
 
     # Default fallback
     return MoviePyRenderer()
