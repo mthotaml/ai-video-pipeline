@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MP4 + WebM Video Test</title>
+  <style>
+    body { background: #1a1a2e; color: #e2e8f0; font-family: sans-serif; padding: 2rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { color: #5b8dee; }
+    .test-box { background: #0f0f2e; padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; border: 1px solid #2a2a5a; }
+    video { width: 100%; max-width: 600px; border-radius: 8px; background: #000; margin: 1rem 0; }
+    code { background: #181840; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .success { color: #22c55e; }
+    .warning { color: #f59e0b; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🎬 Test 1: MP4 + WebM Video (Auto-Select)</h1>
+  <p>Your browser will automatically play whichever format it supports:</p>
+  
+  <div class="test-box">
+    <h3>Video with Fallback Formats</h3>
+    <video controls playsinline width="600">
+      <source src="/outputs/80fee744-2784-4771-9aaa-bb796f1493bb_video.webm" type="video/webm">
+      <source src="/outputs/80fee744-2784-4771-9aaa-bb796f1493bb_video.mp4" type="video/mp4">
+      <p>Your browser does not support the video tag. Try downloading instead.</p>
+    </video>
+  </div>
+
+  <div class="test-box">
+    <h3><span class="success">✓</span> What you should see:</h3>
+    <ul>
+      <li>Bright blue background (vivid, not dark or black)</li>
+      <li>White text overlays with captions</li>
+      <li>Video plays and you can seek through it</li>
+      <li>Video is 15 seconds long</li>
+      <li>NO audio (mock mode, no ElevenLabs key)</li>
+    </ul>
+  </div>
+
+  <div class="test-box">
+    <h3><span class="warning">⚠</span> If video still doesn't play:</h3>
+    <p><strong>1. Check your browser:</strong></p>
+    <ul>
+      <li>Open browser console: <code>F12 or Cmd+Option+I</code></li>
+      <li>Look for errors in the Console tab</li>
+      <li>Try a different browser (Chrome, Firefox, Safari)</li>
+    </ul>
+    
+    <p><strong>2. Download and test locally:</strong></p>
+    <ul>
+      <li><a href="/outputs/80fee744-2784-4771-9aaa-bb796f1493bb_video.mp4" download style="color:#5b8dee">Download MP4 (27 KB)</a></li>
+      <li><a href="/outputs/80fee744-2784-4771-9aaa-bb796f1493bb_video.webm" download style="color:#5b8dee">Download WebM (42 KB)</a></li>
+      <li>Play with QuickTime, VLC, or Windows Media Player</li>
+    </ul>
+    
+    <p><strong>3. Check your OS/player codecs:</strong></p>
+    <ul>
+      <li>macOS: QuickTime doesn't support WebM; use VLC or another player</li>
+      <li>Windows: May need h.264 codec installed</li>
+      <li>Linux: Install ffmpeg or mpv</li>
+    </ul>
+  </div>
+
+  <hr style="border:1px solid #2a2a5a;margin:2rem 0">
+
+  <h2>📋 System Info (to help debug)</h2>
+  <p>Tell me what you see:</p>
+  <ul>
+    <li>OS: macOS / Windows / Linux?</li>
+    <li>Browser: Chrome / Firefox / Safari?</li>
+    <li>Video status: plays / black screen / no player shown?</li>
+    <li>Downloaded MP4/WebM: plays locally?</li>
+  </ul>
+</div>
+</body>
+</html>

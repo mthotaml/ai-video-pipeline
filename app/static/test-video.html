@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MP4 Video Test</title>
+  <style>
+    body { background: #1a1a2e; color: #e2e8f0; font-family: sans-serif; padding: 2rem; }
+    .container { max-width: 800px; margin: 0 auto; }
+    h1 { color: #5b8dee; }
+    video { width: 100%; max-width: 600px; border-radius: 8px; background: #000; margin: 1.5rem 0; }
+    .info { background: #0f0f2e; padding: 1rem; border-radius: 8px; margin-top: 1rem; }
+    code { background: #181840; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🎬 Direct Video Test</h1>
+  <p>If you see a <strong>BRIGHT BLUE video</strong> with white text overlays below, your browser can play MP4 videos.</p>
+  
+  <video controls playsinline>
+    <source src="/outputs/78d60998-366c-4857-a570-6271018d9bcd_video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  
+  <div class="info">
+    <strong>What you should see:</strong>
+    <ul>
+      <li>✓ Bright blue background (vivid, not dark)</li>
+      <li>✓ White text overlays like "BRIGHT COLOR TEST"</li>
+      <li>✓ 15 seconds of video</li>
+      <li>✗ NO audio (mock mode, no ElevenLabs key)</li>
+    </ul>
+    
+    <p><strong>If you see nothing:</strong></p>
+    <ul>
+      <li>Try downloading instead: <a href="/outputs/78d60998-366c-4857-a570-6271018d9bcd_video.mp4" download>Download video</a></li>
+      <li>Try a different browser</li>
+      <li>Check your browser console (F12) for errors</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

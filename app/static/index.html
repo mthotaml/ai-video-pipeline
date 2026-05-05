@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Video Pipeline</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header>
+  <div class="logo">🎬</div>
+  <h1>AI Video Pipeline</h1>
+  <p>Enter a topic → get a narrated, stock-media video in minutes</p>
+  <div style="margin-top:.75rem;">
+    <span id="mode-indicator" class="mode-badge mode-mock">checking…</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ── Generate form ─────────────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">✨ Generate a New Video</div>
+
+    <form id="generate-form">
+      <div class="form-grid">
+
+        <div class="form-group full">
+          <label for="topic">Topic *</label>
+          <textarea
+            id="topic"
+            name="topic"
+            placeholder="e.g. 'The future of remote work' or 'How solar panels work'"
+            rows="2"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="tone">Tone</label>
+          <select id="tone" name="tone">
+            <option value="informative">Informative</option>
+            <option value="inspiring">Inspiring</option>
+            <option value="educational">Educational</option>
+            <option value="dramatic">Dramatic</option>
+            <option value="casual">Casual</option>
+            <option value="humorous">Humorous</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="duration">Duration (seconds)</label>
+          <select id="duration" name="duration">
+            <option value="30">30 s — quick clip</option>
+            <option value="60" selected>60 s — short video</option>
+            <option value="90">90 s — medium video</option>
+            <option value="120">120 s — long video</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label for="voice">Voiceover voice</label>
+          <select id="voice" name="voice">
+            <option value="Rachel">Rachel — warm female</option>
+            <option value="Bella">Bella — friendly female</option>
+            <option value="Domi">Domi — confident female</option>
+            <option value="Drew">Drew — professional male</option>
+            <option value="Antoni">Antoni — natural male</option>
+            <option value="Thomas">Thomas — calm male</option>
+            <option value="Clyde">Clyde — deep male</option>
+            <option value="Paul">Paul — news anchor</option>
+          </select>
+        </div>
+
+      </div>
+
+      <button class="btn btn-primary" type="submit" id="generate-btn">
+        <span class="spinner" id="btn-spinner"></span>
+        <span id="btn-label">🚀 Generate Video</span>
+      </button>
+    </form>
+
+    <!-- Cost estimate (shown after first submission) -->
+    <div id="cost-estimate">
+      <div class="cost-row"><span>Gemini (script)</span><span id="c-gemini">—</span></div>
+      <div class="cost-row"><span>ElevenLabs (voiceover)</span><span id="c-eleven">—</span></div>
+      <div class="cost-row"><span>Infrastructure</span><span id="c-infra">—</span></div>
+      <div class="cost-row"><span>Video render</span><span id="c-render">—</span></div>
+      <div class="cost-row cost-total">
+        <span>Estimated total</span>
+        <span id="c-total">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Error display ─────────────────────────────────────────────── -->
+  <div id="error-section">
+    <h3>⚠️ Pipeline Error</h3>
+    <p id="error-message"></p>
+    <button class="btn btn-sm" style="margin-top:.75rem" onclick="resetForm()">Try Again</button>
+  </div>
+
+  <!-- ── Pipeline progress ─────────────────────────────────────────── -->
+  <div id="progress-section" class="card">
+    <div class="card-title">⚙️ Pipeline Progress</div>
+
+    <div class="pipeline-steps">
+      <div class="step" id="step-scripting">
+        <div class="step-dot">📝</div>
+        <div class="step-label">Script</div>
+      </div>
+      <div class="step" id="step-audio">
+        <div class="step-dot">🎙️</div>
+        <div class="step-label">Audio</div>
+      </div>
+      <div class="step" id="step-media">
+        <div class="step-dot">📹</div>
+        <div class="step-label">Media</div>
+      </div>
+      <div class="step" id="step-rendering">
+        <div class="step-dot">🎬</div>
+        <div class="step-label">Render</div>
+      </div>
+      <div class="step" id="step-completed">
+        <div class="step-dot">✅</div>
+        <div class="step-label">Done</div>
+      </div>
+    </div>
+
+    <p class="status-text" id="status-text">Initialising…</p>
+  </div>
+
+  <!-- ── Script preview ────────────────────────────────────────────── -->
+  <div id="script-preview" class="card">
+    <div class="card-title">📄 Generated Script</div>
+    <div class="script-title" id="script-title"></div>
+    <div class="script-hook" id="script-hook"></div>
+    <p id="script-body" style="font-size:.9rem;color:var(--muted);"></p>
+    <div class="scenes-grid" id="scenes-grid"></div>
+  </div>
+
+  <!-- ── Video player ───────────────────────────────────────────────── -->
+  <div id="video-section" class="card">
+    <div class="card-title">🎥 Your Video</div>
+    <video id="video-player" controls playsinline></video>
+    <div class="video-actions">
+      <a id="download-btn" class="btn btn-sm" download>⬇ Download MP4</a>
+      <button class="btn btn-sm" onclick="resetForm()">➕ New Video</button>
+    </div>
+  </div>
+
+  <!-- ── Job history ────────────────────────────────────────────────── -->
+  <div id="jobs-section" class="card">
+    <div class="card-title" style="justify-content:space-between">
+      <span>🗂 Recent Jobs</span>
+      <button class="btn btn-sm" onclick="loadJobs()">↻ Refresh</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="jobs-table">
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>Status</th>
+            <th>Duration</th>
+            <th>Cost (est.)</th>
+            <th>Created</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="jobs-tbody">
+          <tr><td colspan="6" style="color:var(--muted);text-align:center;padding:1rem">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script src="/static/app.js"></script>
+</body>
+</html>
